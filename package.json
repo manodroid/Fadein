@@ -1,0 +1,22 @@
+{
+  "name": "barber-app",
+  "version": "1.0.0",
+  "description": "Digital reservation system for barbershops",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "mocha tests/multi-barber.test.js",
+    "keys": "node generate-keys.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.18.3",
+    "express-session": "^1.18.0",
+    "web-push": "^3.6.7"
+  },
+  "devDependencies": {
+    "mocha": "^10.2.0"
+  }
+}

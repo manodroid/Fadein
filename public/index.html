@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Rezervo Takimin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #141414; --surface: #1e1e1e; --card: #252525; --border: #333;
+      --gold: #c9a84c; --gold2: #e8c96a; --text: #f0ebe0; --muted: #888;
+      --red: #e05757; --green: #5aad7e; --amber: #e0a030;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 100%; }
+    body {
+      background: var(--bg); color: var(--text); font-family: 'Lato', sans-serif;
+      font-weight: 300; min-height: 100vh; padding-bottom: 60px;
+    }
+
+    header {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 1.25rem; text-align: center;
+    }
+    header .icon { font-size: 1.375rem; display: block; margin-bottom: 0.25rem; }
+    header h1 {
+      font: 700 clamp(1.25rem, 5vw, 1.5rem) 'Playfair Display', serif;
+      letter-spacing: 0.125em; color: var(--gold); text-transform: uppercase;
+    }
+    header p { font-size: 0.6875rem; letter-spacing: 0.1em; margin-top: 0.2rem; color: var(--muted); text-transform: uppercase; }
+
+    main { width: min(100%, 35rem); margin: 0 auto; padding: 1.125rem 1rem 0; }
+
+    .step-title {
+      font-family: 'Playfair Display', serif; font-size: 1.5rem;
+      color: var(--gold); margin-bottom: 1.5rem; text-align: center;
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    /* ──────────── STEP 1: PICK TIME SLOT ──────────── */
+    .quick-label {
+      color: var(--muted); font-size: 0.75rem; text-transform: uppercase;
+      letter-spacing: 0.1em; margin-bottom: 0.75rem;
+    }
+
+    .quick-slots {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .quick-btn {
+      background: var(--card); border: 1.5px solid var(--gold);
+      border-radius: 6px; color: var(--gold); font-weight: 700; font-size: 0.8125rem;
+      padding: 0.75rem 0.5rem; text-align: center; cursor: pointer; transition: all 0.2s;
+    }
+
+    .quick-btn:hover { background: #2a2418; }
+
+    .quick-btn small {
+      display: block; color: var(--muted); font-size: 0.625rem;
+      font-weight: 300; margin-top: 0.15rem;
+    }
+
+    .divider { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+
+    .week-nav {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+
+    .week-label {
+      font: 0.9375rem 'Playfair Display', serif; color: var(--gold);
+    }
+
+    .nav-btn {
+      border-radius: 0.4375rem; font-size: 1rem; line-height: 1;
+      padding: 0.3125rem 0.8125rem; cursor: pointer;
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+    }
+
+    .nav-btn:disabled { opacity: 0.3; cursor: default; }
+
+    .day-tabs {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .day-tab {
+      font-size: 0.625rem; padding: 0.375rem 0.125rem; text-align: center;
+      background: var(--card); border: 1.5px solid var(--border);
+      border-radius: 0.4375rem; color: var(--muted); cursor: pointer; transition: all 0.2s;
+    }
+
+    .day-tab.off { opacity: 0.3; cursor: default; }
+
+    .day-tab .dn { font-weight: 700; display: block; text-transform: uppercase; }
+    .day-tab .dd { font-size: 0.8125rem; display: block; margin: 0.1rem 0; }
+    .day-tab .dc { font-size: 0.5625rem; color: var(--green); display: block; }
+
+    .day-tab.active {
+      border-color: var(--gold); background: #2a2418; color: var(--gold);
+    }
+
+    .day-tab:hover:not(.off) { border-color: #555; }
+
+    .slots-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem;
+      margin-bottom: 1.5rem; min-height: 150px;
+    }
+
+    .slot-btn {
+      background: var(--card); border: 1.5px solid var(--border);
+      border-radius: 6px; font-size: 0.8125rem; padding: 0.75rem 0.25rem;
+      text-align: center; cursor: pointer; color: var(--text); transition: all 0.2s;
+    }
+
+    .slot-btn:hover:not(:disabled) { border-color: #555; }
+
+    .slot-btn.selected {
+      border-color: var(--gold); background: #2a2418; color: var(--gold);
+      font-weight: 700;
+    }
+
+    .slot-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    .slots-placeholder {
+      color: var(--muted); font-size: 0.8125rem; text-align: center;
+      padding: 2rem 0; grid-column: 1/-1;
+    }
+
+    /* ──────────── STEP 2: ENTER INFO ──────────── */
+    .form-section { margin-bottom: 1.5rem; }
+
+    .field { margin-bottom: 1rem; }
+
+    .field label {
+      display: block; font-size: 0.625rem; text-transform: uppercase;
+      letter-spacing: 0.15em; color: var(--muted); margin-bottom: 0.375rem;
+    }
+
+    .field input, .field select {
+      width: 100%; padding: 0.75rem 0.875rem; font-size: 0.9375rem;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 6px; color: var(--text); outline: none;
+      font-family: 'Lato', sans-serif; transition: all 0.2s;
+    }
+
+    .field input:focus, .field select:focus { border-color: var(--gold); }
+
+    .phone-row {
+      display: flex; gap: 0.5rem;
+    }
+
+    .phone-row select {
+      width: 140px; flex-shrink: 0;
+    }
+
+    .phone-row input {
+      flex: 1;
+    }
+
+    .field-error {
+      color: var(--red); font-size: 0.75rem; margin-top: 0.25rem;
+      display: none;
+    }
+
+    .field-error.show { display: block; }
+
+    /* ──────────── STEP 3: CONFIRMATION ──────────── */
+    .confirm-icon {
+      font-size: 4rem; display: block; text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .confirm-title {
+      font-family: 'Playfair Display', serif; font-size: 1.5rem;
+      text-align: center; color: var(--green); margin-bottom: 0.5rem;
+    }
+
+    .confirm-subtitle {
+      color: var(--muted); font-size: 0.8125rem; text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .confirm-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 6px; padding: 1rem; margin-bottom: 1.5rem;
+    }
+
+    .confirm-section-title {
+      font: 0.8125rem 'Playfair Display', serif; color: var(--gold);
+      margin-bottom: 0.75rem; padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.05em; text-transform: uppercase;
+    }
+
+    .confirm-row {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 0.6rem; font-size: 0.8125rem;
+    }
+
+    .confirm-row:last-child { margin-bottom: 0; }
+
+    .confirm-label {
+      color: var(--muted); font-size: 0.625rem; text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .confirm-value { font-weight: 700; }
+
+    .confirm-price {
+      color: var(--gold); font: 1rem 'Playfair Display', serif; font-weight: 700;
+    }
+
+    /* ──────────── BUTTONS ──────────── */
+    .button-group {
+      display: flex; gap: 0.5rem; margin-top: 1.5rem;
+    }
+
+    .btn, .btn-secondary {
+      flex: 1; padding: 0.875rem 1rem;
+      font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.1em;
+      text-align: center; text-transform: uppercase; border-radius: 6px;
+      cursor: pointer; transition: all 0.2s; border: none;
+      font-family: 'Lato', sans-serif;
+    }
+
+    .btn {
+      background: var(--gold); color: #141414;
+    }
+
+    .btn:hover { background: var(--gold2); }
+
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: transparent; color: var(--muted); border: 1.5px solid var(--border);
+    }
+
+    .btn-secondary:hover { border-color: #555; color: var(--text); }
+
+    .success-msg {
+      background: rgba(90, 173, 126, 0.1); border: 1px solid var(--green);
+      border-radius: 6px; color: var(--green); font-size: 0.8125rem;
+      padding: 0.75rem; margin-bottom: 1rem; text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="icon">✂</span>
+  <h1 id="shop-name">The Barber</h1>
+  <p>Rezervo Takimin</p>
+</header>
+
+<main>
+  <!-- ╔════ STEP 1: PICK TIME SLOT ════╗ -->
+  <div class="screen active" id="step-1">
+    <h2 class="step-title">1️⃣ Zgjidh Orarin</h2>
+
+    <p class="quick-label">3 oraret më të parë të disponueshëm</p>
+    <div class="quick-slots" id="quick-slots"></div>
+
+    <div class="divider"></div>
+
+    <div class="week-nav">
+      <button class="nav-btn" id="prev-week">‹</button>
+      <span class="week-label" id="week-label"></span>
+      <button class="nav-btn" id="next-week">›</button>
+    </div>
+
+    <div class="day-tabs" id="day-tabs"></div>
+
+    <div class="slots-grid" id="slots-grid">
+      <p class="slots-placeholder">Zgjidh një ditë</p>
+    </div>
+
+    <div class="button-group">
+      <button class="btn-secondary" onclick="resetAll()">← Mbrapa</button>
+      <button class="btn" id="btn-next-1" onclick="toStep(2)" disabled>Vazhdo →</button>
+    </div>
+  </div>
+
+  <!-- ╔════ STEP 2: ENTER INFO ════╗ -->
+  <div class="screen" id="step-2">
+    <h2 class="step-title">2️⃣ Të Dhënat Tuaja</h2>
+
+    <div class="form-section">
+      <div class="field">
+        <label>Emri</label>
+        <input type="text" id="inp-name" placeholder="Emri dhe Mbiemri">
+        <div class="field-error" id="err-name"></div>
+      </div>
+
+      <div class="field">
+        <label>Numri i Telefonit</label>
+        <div class="phone-row">
+          <select id="country-code">
+            <option value="+355" data-len="9">🇦🇱 +355</option>
+            <option value="+383" data-len="9">🇽🇰 +383</option>
+            <option value="+389" data-len="8">🇲🇰 +389</option>
+          </select>
+          <input type="tel" id="inp-phone" placeholder="6X XXX XXXX">
+        </div>
+        <div class="field-error" id="err-phone"></div>
+      </div>
+    </div>
+
+    <div class="button-group">
+      <button class="btn-secondary" onclick="toStep(1)">← Mbrapa</button>
+      <button class="btn" onclick="toStep(3)">Shiko Previewin →</button>
+    </div>
+  </div>
+
+  <!-- ╔════ STEP 3: CONFIRMATION ════╗ -->
+  <div class="screen" id="step-3">
+    <span class="confirm-icon">✅</span>
+    <h2 class="confirm-title">Konfirmo Rezervimin</h2>
+    <p class="confirm-subtitle">Rishiko detajet tuaja përpara se të konfirmoni</p>
+
+    <div class="confirm-card" id="confirm-details"></div>
+
+    <div class="button-group">
+      <button class="btn-secondary" onclick="toStep(2)">← Ndrysho</button>
+      <button class="btn" onclick="submitBooking()">✓ Konfirmo Tani</button>
+    </div>
+  </div>
+
+  <!-- ╔════ SUCCESS SCREEN ════╗ -->
+  <div class="screen" id="success-screen">
+    <span class="confirm-icon">🎉</span>
+    <h2 class="confirm-title">Rezervimi u Konfirmua!</h2>
+    <p class="confirm-subtitle">Ju presim në berberinë tonë. Arritja më herët!</p>
+
+    <div class="success-msg">
+      ✓ Konfirmimi u dërgua në <span id="success-phone"></span>
+    </div>
+
+    <div class="confirm-card" id="success-details"></div>
+
+    <button class="btn" onclick="location.reload()" style="width: 100%; margin-top: 1rem;">← Bëj Një Rezervim Tjetër</button>
+  </div>
+</main>
+
+<script>
+// ─────── STATE ───────────────────────────────────────────────────
+let allSlots = [], services = [];
+let weekStart = getMonday(new Date());
+let selectedSlot = null, selectedService = null;
+let activeDay = null;
+
+const DAYS_SQ = ['Die','Hen','Mar','Mer','Enj','Pre','Sht'];
+const MONTHS_SQ = ['Jan','Shk','Mar','Pri','Maj','Qer','Kor','Gus','Sht','Tet','Nën','Dhj'];
+const DAYS_FULL = ['E Diel','E Hënë','E Martë','E Mërkurë','E Enjte','E Premte','E Shtunë'];
+const MONTHS_FULL = ['Janar','Shkurt','Mars','Prill','Maj','Qershor','Korrik','Gusht','Shtator','Tetor','Nëntor','Dhjetor'];
+
+const $ = id => document.getElementById(id);
+const p2 = n => String(n).padStart(2,'0');
+const fmt = d => `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+const esc = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+// ─────── INIT ──────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', async () => {
+  const cfg = await api('/api/config');
+  $('shop-name').textContent = cfg.shopName;
+
+  services = await api('/api/services');
+  
+  loadEarliestSlots();
+  await loadWeekSlots();
+
+  $('prev-week').addEventListener('click', () => changeWeek(-1));
+  $('next-week').addEventListener('click', () => changeWeek(1));
+  $('day-tabs').addEventListener('click', e => {
+    const tab = e.target.closest('.day-tab:not(.off)');
+    if (tab) { activeDay = tab.dataset.day; updateDayTabs(); renderSlots(); }
+  });
+  $('slots-grid').addEventListener('click', e => {
+    const btn = e.target.closest('.slot-btn');
+    if (btn) selectSlot(btn.dataset.slot);
+  });
+  $('quick-slots').addEventListener('click', e => {
+    const btn = e.target.closest('.quick-btn');
+    if (btn) pickQuickSlot(btn.dataset.slot);
+  });
+});
+
+// ─────── API HELPER ────────────────────────────────────────────
+async function api(url, opts = {}) {
+  const r = await fetch(url, { ...opts, credentials: 'same-origin' });
+  if (!r.ok) throw new Error((await r.json()).error || 'Error');
+  return r.json();
+}
+
+// ─────── STEP NAVIGATION ────────────────────────────────────────
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  $(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function toStep(num) {
+  if (num === 2 && !selectedSlot) return;
+  if (num === 3) {
+    const name = $('inp-name').value.trim();
+    const phone = $('inp-phone').value.trim();
+    clearError('err-name');
+    clearError('err-phone');
+    if (!name) { showError('err-name', 'Shkruaj emrin'); return; }
+    if (!phone || !validatePhone()) { showError('err-phone', 'Numri nuk është valid'); return; }
+    showConfirmation();
+  }
+  showScreen(`step-${num}`);
+}
+
+function resetAll() {
+  selectedSlot = null;
+  activeDay = null;
+  $('inp-name').value = '';
+  $('inp-phone').value = '';
+  $('slots-grid').innerHTML = '<p class="slots-placeholder">Zgjidh një ditë</p>';
+  $('btn-next-1').disabled = true;
+  showScreen('step-1');
+}
+
+// ─────── SLOT LOADING & RENDERING ──────────────────────────────
+async function loadEarliestSlots() {
+  try {
+    const earliest = await api('/api/slots/earliest');
+    const grid = $('quick-slots');
+    grid.innerHTML = earliest.length
+      ? earliest.map(slot => `
+          <button class="quick-btn" data-slot="${slot}">
+            ${slot.slice(11,16)}<small>${new Date(slot.slice(0,10)+'T00:00').getDate()} ${MONTHS_SQ[new Date(slot.slice(0,10)+'T00:00').getMonth()]}</small>
+          </button>`).join('')
+      : '<p style="grid-column:1/-1;color:var(--muted);font-size:12px">Asnjë orar i lirë</p>';
+  } catch (e) {
+    console.error('Error loading earliest slots:', e);
+  }
+}
+
+function pickQuickSlot(slot) {
+  weekStart = getMonday(new Date(slot.slice(0,10) + 'T00:00'));
+  loadWeekSlots().then(() => {
+    activeDay = slot.slice(0,10);
+    updateDayTabs();
+    renderSlots();
+    selectSlot(slot);
+  });
+}
+
+async function loadWeekSlots() {
+  try {
+    allSlots = await api(`/api/slots?week=${fmt(weekStart)}`);
+    updateWeekLabel();
+    $('prev-week').disabled = weekStart <= getMonday(new Date());
+    updateDayTabs();
+  } catch (e) {
+    console.error('Error loading slots:', e);
+  }
+}
+
+function updateWeekLabel() {
+  const end = new Date(weekStart);
+  end.setDate(weekStart.getDate() + 6);
+  const startStr = `${weekStart.getDate()} ${MONTHS_SQ[weekStart.getMonth()]}`;
+  const endStr = `${end.getDate()} ${MONTHS_SQ[end.getMonth()]}`;
+  $('week-label').textContent = `${startStr} – ${endStr}`;
+}
+
+function updateDayTabs() {
+  const counts = {};
+  allSlots.forEach(({slot, available}) => {
+    const d = slot.slice(0,10);
+    if (!counts[d]) counts[d] = 0;
+    if (available) counts[d]++;
+  });
+
+  const tabs = $('day-tabs');
+  tabs.innerHTML = '';
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(weekStart);
+    d.setDate(weekStart.getDate() + i);
+    const key = fmt(d);
+    const c = counts[key] || 0;
+    const tab = document.createElement('div');
+    tab.className = `day-tab${!c ? ' off' : ''}${key === activeDay ? ' active' : ''}`;
+    tab.dataset.day = key;
+    tab.innerHTML = `<span class="dn">${DAYS_SQ[d.getDay()]}</span><span class="dd">${d.getDate()}</span><span class="dc">${c || '—'}</span>`;
+    tabs.appendChild(tab);
+  }
+}
+
+function renderSlots() {
+  if (!activeDay) {
+    $('slots-grid').innerHTML = '<p class="slots-placeholder">Zgjidh një ditë</p>';
+    return;
+  }
+
+  const daySlots = allSlots.filter(s => s.slot.startsWith(activeDay));
+  if (!daySlots.length) {
+    $('slots-grid').innerHTML = '<p class="slots-placeholder">Asnjë orar i lirë</p>';
+    return;
+  }
+
+  $('slots-grid').innerHTML = daySlots.map(({slot, available}) => `
+    <button class="slot-btn${slot === selectedSlot ? ' selected' : ''}" 
+            ${!available ? 'disabled' : ''} 
+            data-slot="${slot}">
+      ${slot.slice(11,16)}
+    </button>
+  `).join('');
+}
+
+function selectSlot(slot) {
+  selectedSlot = slot;
+  renderSlots();
+  $('btn-next-1').disabled = false;
+}
+
+async function changeWeek(dir) {
+  const d = new Date(weekStart);
+  d.setDate(d.getDate() + dir * 7);
+  if (d < getMonday(new Date())) return;
+  weekStart = d;
+  activeDay = null;
+  await loadWeekSlots();
+  $('slots-grid').innerHTML = '<p class="slots-placeholder">Zgjidh një ditë</p>';
+}
+
+// ─────── FORM VALIDATION ───────────────────────────────────────
+function validatePhone() {
+  const sel = $('country-code');
+  const opt = sel.options[sel.selectedIndex];
+  const num = $('inp-phone').value.replace(/\D/g, '');
+  const len = Number(opt.dataset.len) || 7;
+  
+  if (num.length < len) return false;
+  if (/^(\d)\1+$/.test(num)) return false;
+  return true;
+}
+
+function getFullPhone() {
+  return $('country-code').value + $('inp-phone').value.replace(/\D/g, '');
+}
+
+function showError(id, msg) {
+  const e = $(id);
+  e.textContent = msg;
+  e.classList.add('show');
+}
+
+function clearError(id) {
+  const e = $(id);
+  e.textContent = '';
+  e.classList.remove('show');
+}
+
+// ─────── CONFIRMATION ──────────────────────────────────────────
+function showConfirmation() {
+  const svc = services.find(s => s.id === getServiceIdFromSlot());
+  const date = new Date(selectedSlot.slice(0,10) + 'T00:00');
+  
+  const html = `
+    <div class="confirm-section-title">Detajet e Orës</div>
+    <div class="confirm-row">
+      <span class="confirm-label">Data</span>
+      <span class="confirm-value">${DAYS_FULL[date.getDay()]} ${date.getDate()} ${MONTHS_FULL[date.getMonth()]}</span>
+    </div>
+    <div class="confirm-row">
+      <span class="confirm-label">Ora</span>
+      <span class="confirm-value">${selectedSlot.slice(11,16)}</span>
+    </div>
+    <div class="confirm-row">
+      <span class="confirm-label">Shërbimi</span>
+      <span class="confirm-value">${svc ? esc(svc.name) : '—'}</span>
+    </div>
+    <div class="confirm-row">
+      <span class="confirm-label">Çmimi</span>
+      <span class="confirm-value confirm-price">${svc ? Number(svc.price).toLocaleString() + ' L' : '—'}</span>
+    </div>
+
+    <div style="border-top: 1px solid var(--border); margin: 1rem 0;"></div>
+
+    <div class="confirm-section-title">Të Dhënat Tuaja</div>
+    <div class="confirm-row">
+      <span class="confirm-label">Emri</span>
+      <span class="confirm-value">${esc($('inp-name').value)}</span>
+    </div>
+    <div class="confirm-row">
+      <span class="confirm-label">Telefoni</span>
+      <span class="confirm-value">${esc(getFullPhone())}</span>
+    </div>
+  `;
+  $('confirm-details').innerHTML = html;
+}
+
+function getServiceIdFromSlot() {
+  // This assumes the first service available for the slot
+  // In a real app, this should be stored when selecting the slot
+  return services[0]?.id;
+}
+
+// ─────── SUBMIT BOOKING ────────────────────────────────────────
+async function submitBooking() {
+  const name = $('inp-name').value.trim();
+  const phone = getFullPhone();
+  const serviceId = getServiceIdFromSlot();
+
+  try {
+    const res = await api('/api/book', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, phone, slot: selectedSlot, service_id: serviceId })
+    });
+
+    const svc = services.find(s => s.id === serviceId);
+    const date = new Date(selectedSlot.slice(0,10) + 'T00:00');
+
+    const html = `
+      <div class="confirm-section-title">Konfirmimi i Rezervimit</div>
+      <div class="confirm-row">
+        <span class="confirm-label">Emri</span>
+        <span class="confirm-value">${esc(res.booking.name)}</span>
+      </div>
+      <div class="confirm-row">
+        <span class="confirm-label">Data</span>
+        <span class="confirm-value">${DAYS_FULL[date.getDay()]} ${date.getDate()} ${MONTHS_FULL[date.getMonth()]}</span>
+      </div>
+      <div class="confirm-row">
+        <span class="confirm-label">Ora</span>
+        <span class="confirm-value">${selectedSlot.slice(11,16)}</span>
+      </div>
+      <div class="confirm-row">
+        <span class="confirm-label">Shërbimi</span>
+        <span class="confirm-value">${esc(res.booking.service)}</span>
+      </div>
+      <div class="confirm-row">
+        <span class="confirm-label">Çmimi</span>
+        <span class="confirm-value confirm-price">${Number(res.booking.price).toLocaleString()} L</span>
+      </div>
+    `;
+    $('success-details').innerHTML = html;
+    $('success-phone').textContent = phone;
+    showScreen('success-screen');
+  } catch (e) {
+    alert('❌ ' + e.message);
+  }
+}
+
+// ─────── UTILITIES ─────────────────────────────────────────────
+function getMonday(d) {
+  const r = new Date(d);
+  const dw = r.getDay();
+  r.setDate(r.getDate() - (dw === 0 ? 6 : dw - 1));
+  r.setHours(0,0,0,0);
+  return r;
+}
+</script>
+
+</body>
+</html>
