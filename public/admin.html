@@ -1,511 +1,200 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sq">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Barber Admin</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin – FadeIn</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary: #2c3e50;
-      --accent: #e74c3c;
-      --success: #27ae60;
-      --warning: #f39c12;
-      --danger: #c0392b;
-      --light: #ecf0f1;
-      --border: #bdc3c7;
-      --muted: #95a5a6;
+      --bg: #141414; --surface: #1e1e1e; --card: #252525; --border: #333;
+      --gold: #c9a84c; --gold2: #e8c96a; --text: #f0ebe0; --muted: #888;
+      --red: #e05757; --green: #5aad7e; --amber: #e0a030;
+      --radius: 0.625rem; --radius-sm: 0.4375rem; --transition: 0.15s;
+      --font-body: 'Lato', sans-serif; --font-heading: 'Playfair Display', serif;
     }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 100%; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-      background: var(--light);
-      color: var(--primary);
-      line-height: 1.6;
+      background: var(--bg); color: var(--text); font-family: var(--font-body);
+      font-weight: 300; min-height: 100vh; padding-bottom: 3rem;
     }
-
+    .container { max-width: 64rem; margin: 0 auto; padding: 1.5rem 1rem; }
     header {
-      background: var(--primary);
-      color: white;
-      padding: 1rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 1rem 1.25rem; display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.5rem;
     }
-
     header h1 {
-      font-size: 1.5rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
+      font: 700 clamp(1.25rem, 4vw, 1.5rem) var(--font-heading);
+      letter-spacing: 0.1em; color: var(--gold); text-transform: uppercase;
     }
-
-    #barber-name {
-      font-weight: bold;
-      color: var(--accent);
-    }
-
-    #logout-btn {
-      background: var(--danger);
-      color: white;
-      border: none;
-      padding: 0.5rem 1rem;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-
-    #logout-btn:hover {
-      opacity: 0.9;
-    }
-
-    /* Login Screen */
-    #login-screen {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
-    }
-
-    .login-box {
-      background: white;
-      padding: 2rem;
-      border-radius: 8px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-      width: 100%;
-      max-width: 300px;
-    }
-
-    .login-box h2 {
-      margin-bottom: 1.5rem;
-      color: var(--primary);
-      text-align: center;
-    }
-
-    .form-group {
-      margin-bottom: 1rem;
-    }
-
-    .form-group label {
-      display: block;
-      margin-bottom: 0.5rem;
-      font-weight: 500;
-      color: var(--primary);
-    }
-
-    .form-group input {
-      width: 100%;
-      padding: 0.75rem;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      font-size: 1rem;
-    }
-
-    .form-group input:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
-    }
-
-    #login-btn {
-      width: 100%;
-      padding: 0.75rem;
-      background: var(--accent);
-      color: white;
-      border: none;
-      border-radius: 4px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    #login-btn:hover {
-      opacity: 0.9;
-    }
-
-    #login-error {
-      color: var(--danger);
-      text-align: center;
-      margin-top: 1rem;
-      font-size: 0.9rem;
-    }
-
-    /* Admin UI */
-    #admin-ui {
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-
-    .nav-tabs {
-      background: white;
-      padding: 0 2rem;
-      border-bottom: 2px solid var(--border);
-      display: flex;
-      gap: 0;
-    }
-
-    .nav-tabs button {
-      background: none;
-      border: none;
-      padding: 1rem 1.5rem;
-      cursor: pointer;
-      font-size: 1rem;
-      color: var(--muted);
-      border-bottom: 3px solid transparent;
-      transition: all 0.3s;
-    }
-
-    .nav-tabs button.active {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
-
-    .nav-tabs button:hover {
-      color: var(--primary);
-    }
-
-    .content {
-      flex: 1;
-      padding: 2rem;
-      max-width: 1200px;
-      margin: 0 auto;
-      width: 100%;
-    }
-
-    .tab {
-      display: none;
-    }
-
-    .tab:not(.hidden) {
-      display: block;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    /* Common Styles */
-    .flex-row {
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      background: white;
-      margin: 1rem 0;
-      border-radius: 4px;
-      overflow: hidden;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    }
-
-    th {
-      background: var(--primary);
-      color: white;
-      padding: 1rem;
-      text-align: left;
-      font-weight: 600;
-    }
-
-    td {
-      padding: 0.75rem 1rem;
-      border-bottom: 1px solid var(--light);
-    }
-
-    tr:hover {
-      background: #f8f9fa;
-    }
-
-    .btn, .btn-sm, .btn-outline, .btn-danger {
-      padding: 0.5rem 1rem;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: all 0.3s;
-    }
-
-    .btn {
-      background: var(--accent);
-      color: white;
-    }
-
-    .btn:hover {
-      opacity: 0.9;
-    }
-
-    .btn-sm {
-      padding: 0.4rem 0.8rem;
-      font-size: 0.85rem;
-    }
-
-    .btn-outline {
-      background: white;
-      color: var(--primary);
-      border: 1px solid var(--border);
-    }
-
-    .btn-outline:hover {
-      background: var(--light);
-    }
-
-    .btn-danger {
-      background: var(--danger);
-      color: white;
-    }
-
-    .icon-btn {
-      background: none;
-      border: none;
-      font-size: 1.2rem;
-      cursor: pointer;
-      padding: 0;
-      width: 2rem;
-      height: 2rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 4px;
-      transition: all 0.3s;
-    }
-
-    .icon-btn:hover {
-      background: var(--light);
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 0.25rem 0.75rem;
-      border-radius: 12px;
-      font-size: 0.75rem;
-      font-weight: 600;
+    .btn, button {
+      background: var(--gold); color: #141414; border: none; border-radius: var(--radius);
+      font-family: var(--font-body); font-weight: 700; font-size: 0.8125rem;
+      letter-spacing: 0.1em; padding: 0.625rem 1rem; cursor: pointer;
+      transition: background var(--transition), transform 0.1s;
       text-transform: uppercase;
     }
-
-    .badge-red {
-      background: #ffebee;
-      color: var(--danger);
+    .btn:hover, button:hover { background: var(--gold2); }
+    .btn:active, button:active { transform: scale(0.98); }
+    .btn-sm { font-size: 0.7rem; padding: 0.4rem 0.7rem; }
+    .btn-danger { background: #2c1a1a; color: var(--red); border: 1px solid var(--red); }
+    .btn-danger:hover { background: #3a1a1a; }
+    .btn-outline {
+      background: transparent; border: 1px solid var(--border); color: var(--muted);
     }
-
-    .badge-green {
-      background: #e8f5e9;
-      color: var(--success);
+    .btn-outline:hover { border-color: #555; color: var(--text); background: transparent; }
+    .nav-tabs { display: flex; gap: 0.25rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .nav-tabs button {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      color: var(--muted); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em;
+      padding: 0.5rem 1rem; cursor: pointer; text-transform: uppercase;
     }
-
-    .badge-amber {
-      background: #fff3e0;
-      color: var(--warning);
+    .nav-tabs button.active { border-color: var(--gold); color: var(--gold); background: #2a2418; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1rem; margin-bottom: 1rem;
     }
-
-    .form-control {
-      width: 100%;
-      padding: 0.75rem;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      font-size: 1rem;
-      margin-bottom: 0.5rem;
+    table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
+    th, td { text-align: left; padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .badge {
+      display: inline-block; padding: 0.2rem 0.5rem; border-radius: 0.3rem;
+      font-size: 0.65rem; font-weight: 700; text-transform: uppercase;
     }
-
-    .form-control:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+    .badge-green { background: #1a2c1a; color: var(--green); border: 1px solid var(--green); }
+    .badge-red { background: #2c1a1a; color: var(--red); border: 1px solid var(--red); }
+    .badge-amber { background: #2c1e00; color: var(--amber); border: 1px solid var(--amber); }
+    .flex-row { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+    .field { margin-bottom: 0.75rem; }
+    .field label { display: block; font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 0.25rem; }
+    .field input, .field select, .field textarea {
+      width: 100%; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      color: var(--text); font-family: var(--font-body); font-size: 0.875rem; padding: 0.5rem 0.75rem; outline: none;
     }
-
-    .stats-card {
-      background: white;
-      padding: 1.5rem;
-      border-radius: 8px;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-      margin-bottom: 1rem;
-    }
-
-    .notes-input {
-      width: 100%;
-      padding: 0.5rem;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      font-size: 0.9rem;
-    }
-
-    .day-summary-info {
-      background: #fef3cd;
-      border: 1px solid #ffc107;
-      color: #856404;
-      padding: 1rem;
-      border-radius: 4px;
-      margin-bottom: 1rem;
-    }
-
-    input[type="date"], input[type="time"], input[type="number"], select {
-      padding: 0.5rem;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      font-size: 0.9rem;
-      margin-right: 0.5rem;
-    }
-
-    @media (max-width: 768px) {
-      header {
-        flex-direction: column;
-        gap: 1rem;
-      }
-
-      .nav-tabs {
-        overflow-x: auto;
-      }
-
-      table {
-        font-size: 0.9rem;
-      }
-
-      td, th {
-        padding: 0.5rem;
-      }
-    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); }
+    .login-box { max-width: 22rem; margin: 5rem auto; }
+    .hidden { display: none !important; }
+    .text-center { text-align: center; }
+    .mb-1 { margin-bottom: 0.5rem; }
+    .mt-1 { margin-top: 0.5rem; }
+    .total-row { font-weight: 700; color: var(--gold); font-size: 1rem; }
+    .icon-btn { background: transparent; border: none; color: var(--muted); cursor: pointer; font-size: 1rem; padding: 0.2rem; }
+    .icon-btn:hover { color: var(--text); }
+    .notes-input { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); padding: 0.3rem 0.5rem; font-size: 0.7rem; }
   </style>
 </head>
 <body>
-  <!-- Login Screen -->
-  <div id="login-screen">
-    <div class="login-box">
-      <h2>✂️ Barber Admin</h2>
-      <div class="form-group">
-        <label>Fjalekalimi</label>
-        <input type="password" id="login-pass" placeholder="Futni fjalekalimin" />
-      </div>
-      <button id="login-btn" class="btn" style="width: 100%;">Hyj</button>
-      <div id="login-error" style="display: none;"></div>
+  <!-- Login screen -->
+  <div id="login-screen" class="login-box card">
+    <h2 style="color:var(--gold); text-align:center; margin-bottom:1.5rem; font-family:var(--font-heading);">Admin Login</h2>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" id="login-pass" placeholder="Fjalekalimi" />
     </div>
+    <button class="btn" id="login-btn" style="width:100%;">Hyni</button>
+    <p id="login-error" style="color:var(--red); font-size:0.75rem; margin-top:0.5rem; display:none;"></p>
   </div>
 
-  <!-- Admin UI -->
+  <!-- Main admin UI (hidden until login) -->
   <div id="admin-ui" class="hidden">
     <header>
-      <h1>✂️ <span id="barber-name">Barber</span> Admin</h1>
-      <button id="logout-btn">Dil</button>
+      <h1>✂ Admin Panel – <span id="barber-name"></span></h1>
+      <div class="flex-row">
+        <span id="current-date" style="font-size:0.875rem; color:var(--muted);"></span>
+        <button id="logout-btn" class="btn-outline btn-sm">Dilni</button>
+      </div>
     </header>
 
-    <nav class="nav-tabs" id="nav-tabs">
-      <button data-tab="bookings" class="active">Rezervimet</button>
-      <button data-tab="clients">Klientet</button>
-      <button data-tab="schedule">Orari</button>
-      <button data-tab="stats">Statistika</button>
-    </nav>
+    <div class="container">
+      <div class="nav-tabs" id="nav-tabs">
+        <button data-tab="bookings" class="active">Rezervimet</button>
+        <button data-tab="clients">Klientët</button>
+        <button data-tab="schedule">Orari</button>
+        <button data-tab="stats">Statistika</button>
+      </div>
 
-    <div class="content">
-      <!-- Bookings Tab -->
-      <div id="tab-bookings" class="tab">
-        <h2>Rezervimet</h2>
-        <div style="margin-bottom: 1rem; display: flex; gap: 1rem; align-items: center;">
-          <input type="date" id="bookings-date" />
-          <button id="load-bookings" class="btn-sm btn-outline">Ngarko</button>
+      <!-- Bookings tab -->
+      <div id="tab-bookings">
+        <div class="flex-row mb-1">
+          <input type="date" id="bookings-date" class="field" style="width:auto;" />
+          <button id="load-bookings" class="btn-sm">Shfaq</button>
           <button id="close-day-btn" class="btn-sm btn-danger">Mbyll Ditën</button>
-          <span id="revenue-display" style="margin-left: auto; font-weight: bold;">Të ardhura: — L</span>
-          <span id="booking-count" style="font-weight: bold;">— rezervime</span>
         </div>
-        <div id="day-summary-info" class="day-summary-info hidden"></div>
-        <table>
-          <thead>
-            <tr>
-              <th>Ora</th>
-              <th>Klienti</th>
-              <th>Shërbimi</th>
-              <th>Çmimi</th>
-              <th>Status</th>
-              <th>Aksione</th>
-            </tr>
-          </thead>
-          <tbody id="bookings-tbody"></tbody>
-        </table>
-      </div>
-
-      <!-- Clients Tab -->
-      <div id="tab-clients" class="tab">
-        <h2>Klientet</h2>
-        <div style="margin-bottom: 1rem; display: flex; gap: 1rem;">
-          <input type="text" id="client-search" class="form-control" placeholder="Kërko për emër ose numër..." style="max-width: 300px;" />
-          <button id="load-clients" class="btn-sm btn-outline">Ngarko</button>
-        </div>
-        <table>
-          <thead>
-            <tr>
-              <th>Emri</th>
-              <th>Numri</th>
-              <th>Vizita</th>
-              <th>No-Shows</th>
-              <th>Status</th>
-              <th>Shënimet</th>
-              <th>Aksione</th>
-            </tr>
-          </thead>
-          <tbody id="clients-tbody"></tbody>
-        </table>
-      </div>
-
-      <!-- Schedule Tab -->
-      <div id="tab-schedule" class="tab">
-        <h2>Orari</h2>
-        <div style="margin-bottom: 2rem;">
-          <h3 style="margin-bottom: 1rem;">Bllokim i Plotë i Ditës</h3>
-          <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
-            <input type="date" id="block-day-input" />
-            <input type="text" id="block-day-reason" placeholder="Arsyeja (p.sh., Pushim)" style="max-width: 200px;" />
-            <button id="block-day-btn" class="btn-sm btn">Bllokoj Ditën</button>
+        <div id="day-summary-info" class="card hidden"></div>
+        <div class="card">
+          <div class="flex-row" style="justify-content:space-between;">
+            <span class="total-row" id="revenue-display">Të ardhura: 0 L</span>
+            <span id="booking-count" style="color:var(--muted);">0 rezervime</span>
           </div>
-          <ul id="blocked-days-list" style="list-style: none;"></ul>
-        </div>
-
-        <hr style="margin: 2rem 0; border: none; border-top: 1px solid var(--border);" />
-
-        <div>
-          <h3 style="margin-bottom: 1rem;">Bllokim i Slotit Kohor</h3>
-          <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem; align-items: center;">
-            <input type="date" id="schedule-date" />
-            <input type="time" id="block-slot-start" />
-            <span>—</span>
-            <input type="time" id="block-slot-end" />
-            <button id="block-slot-btn" class="btn-sm btn">Bllokoj Slotin</button>
-          </div>
-          <ul id="blocked-slots-list" style="list-style: none;"></ul>
-        </div>
-        <div style="margin-top: 1rem;">
-          <button id="load-schedule" class="btn-sm btn-outline">Rifresco</button>
+          <table>
+            <thead><tr><th>Ora</th><th>Klienti</th><th>Sherbimi</th><th>Çmimi</th><th>Status</th><th>Veprime</th></tr></thead>
+            <tbody id="bookings-tbody"></tbody>
+          </table>
         </div>
       </div>
 
-      <!-- Stats Tab -->
-      <div id="tab-stats" class="tab">
-        <h2>Statistika</h2>
-        <div style="margin-bottom: 1rem; display: flex; gap: 0.5rem; align-items: center;">
-          <input type="number" id="stats-month" min="1" max="12" style="width: 80px;" />
-          <input type="number" id="stats-year" min="2020" style="width: 100px;" />
-          <button id="load-stats" class="btn-sm btn">Ngarko</button>
+      <!-- Clients tab -->
+      <div id="tab-clients" class="hidden">
+        <div class="flex-row mb-1">
+          <input type="text" id="client-search" placeholder="Kërko me emër ose telefon..." class="field" style="max-width: 18rem;" />
+          <button id="load-clients" class="btn-sm">Rifresko</button>
         </div>
-        <div id="stats-container" class="stats-card"></div>
+        <div class="card">
+          <table>
+            <thead><tr><th>Emri</th><th>Telefoni</th><th>Vizita</th><th>Mungesa</th><th>Status</th><th>Shënime</th><th>Veprime</th></tr></thead>
+            <tbody id="clients-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Schedule tab -->
+      <div id="tab-schedule" class="hidden">
+        <div class="flex-row mb-1">
+          <input type="date" id="schedule-date" class="field" style="width:auto;" />
+          <button id="load-schedule" class="btn-sm">Shfaq</button>
+        </div>
+        <div class="card">
+          <h3 style="color:var(--gold); margin-bottom:0.5rem;">Ditët e bllokuara</h3>
+          <div class="flex-row mb-1">
+            <input type="date" id="block-day-input" class="field" style="width:auto;" />
+            <input type="text" id="block-day-reason" placeholder="Arsyeja (opsionale)" class="field" style="width:auto; flex:1;" />
+            <button id="block-day-btn" class="btn-sm btn-danger">Blloko Ditën</button>
+          </div>
+          <ul id="blocked-days-list" style="list-style:none; padding:0;"></ul>
+        </div>
+        <div class="card">
+          <h3 style="color:var(--gold); margin-bottom:0.5rem;">Slot-et e bllokuara për datën e zgjedhur</h3>
+          <div class="flex-row mb-1">
+            <input type="time" id="block-slot-start" class="field" style="width:auto;" />
+            <input type="time" id="block-slot-end" class="field" style="width:auto;" />
+            <button id="block-slot-btn" class="btn-sm btn-danger">Blloko Slot</button>
+          </div>
+          <ul id="blocked-slots-list" style="list-style:none; padding:0;"></ul>
+        </div>
+      </div>
+
+      <!-- Stats tab -->
+      <div id="tab-stats" class="hidden">
+        <div class="flex-row mb-1">
+          <select id="stats-month" class="field" style="width:auto;">
+            <option value="1">Janar</option><option value="2">Shkurt</option><option value="3">Mars</option>
+            <option value="4">Prill</option><option value="5">Maj</option><option value="6">Qershor</option>
+            <option value="7">Korrik</option><option value="8">Gusht</option><option value="9">Shtator</option>
+            <option value="10">Tetor</option><option value="11">Nentor</option><option value="12">Dhjetor</option>
+          </select>
+          <input type="number" id="stats-year" class="field" style="width:6rem;" min="2020" max="2030" />
+          <button id="load-stats" class="btn-sm">Shfaq</button>
+        </div>
+        <div class="card" id="stats-container">Zgjidh muajin dhe vitin...</div>
       </div>
     </div>
   </div>
 
   <script>
-    // ── BARBER SLUG EXTRACTION ──────────────────────────────────────
-    // Extract barber slug from URL path: /said/admin → 'said'
-    const pathParts = window.location.pathname.split('/').filter(Boolean);
-    window.BARBER_SLUG = pathParts[0] || 'said'; // default to 'said'
-    console.log('✂️ Admin loaded for barber:', window.BARBER_SLUG);
+    window.BARBER_SLUG = window.location.pathname.split('/')[1] || '';
   </script>
-
-  <script src="/admin.js"></script>
+  <script src="admin.js" defer></script>
 </body>
 </html>

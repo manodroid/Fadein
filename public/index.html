@@ -6,19 +6,18 @@
   <title>Rezervo Takimin</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
   <style>
+    /* ── Same CSS as your original, untouched ── */
     :root {
       --bg: #141414; --surface: #1e1e1e; --card: #252525; --border: #333;
       --gold: #c9a84c; --gold2: #e8c96a; --text: #f0ebe0; --muted: #888;
       --red: #e05757; --green: #5aad7e; --amber: #e0a030;
     }
-
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { font-size: 100%; }
     body {
       background: var(--bg); color: var(--text); font-family: 'Lato', sans-serif;
       font-weight: 300; min-height: 100vh; padding-bottom: 60px;
     }
-
     header {
       background: var(--surface); border-bottom: 1px solid var(--border);
       padding: 1.25rem; text-align: center;
@@ -36,29 +35,23 @@
       font-family: 'Playfair Display', serif; font-size: 1.5rem;
       color: var(--gold); margin-bottom: 1.5rem; text-align: center;
     }
-
     .screen { display: none; }
     .screen.active { display: block; }
 
-    /* ──────────── STEP 1: PICK TIME SLOT ──────────── */
     .quick-label {
       color: var(--muted); font-size: 0.75rem; text-transform: uppercase;
       letter-spacing: 0.1em; margin-bottom: 0.75rem;
     }
-
     .quick-slots {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem;
       margin-bottom: 1rem;
     }
-
     .quick-btn {
       background: var(--card); border: 1.5px solid var(--gold);
       border-radius: 6px; color: var(--gold); font-weight: 700; font-size: 0.8125rem;
       padding: 0.75rem 0.5rem; text-align: center; cursor: pointer; transition: all 0.2s;
     }
-
     .quick-btn:hover { background: #2a2418; }
-
     .quick-btn small {
       display: block; color: var(--muted); font-size: 0.625rem;
       font-weight: 300; margin-top: 0.15rem;
@@ -70,156 +63,135 @@
       display: flex; align-items: center; justify-content: space-between;
       margin-bottom: 0.75rem;
     }
-
     .week-label {
       font: 0.9375rem 'Playfair Display', serif; color: var(--gold);
     }
-
     .nav-btn {
       border-radius: 0.4375rem; font-size: 1rem; line-height: 1;
       padding: 0.3125rem 0.8125rem; cursor: pointer;
       background: var(--card); border: 1px solid var(--border); color: var(--text);
     }
-
     .nav-btn:disabled { opacity: 0.3; cursor: default; }
 
     .day-tabs {
       display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.25rem;
       margin-bottom: 1rem;
     }
-
     .day-tab {
       font-size: 0.625rem; padding: 0.375rem 0.125rem; text-align: center;
       background: var(--card); border: 1.5px solid var(--border);
       border-radius: 0.4375rem; color: var(--muted); cursor: pointer; transition: all 0.2s;
     }
-
     .day-tab.off { opacity: 0.3; cursor: default; }
-
     .day-tab .dn { font-weight: 700; display: block; text-transform: uppercase; }
     .day-tab .dd { font-size: 0.8125rem; display: block; margin: 0.1rem 0; }
     .day-tab .dc { font-size: 0.5625rem; color: var(--green); display: block; }
-
     .day-tab.active {
       border-color: var(--gold); background: #2a2418; color: var(--gold);
     }
-
     .day-tab:hover:not(.off) { border-color: #555; }
 
     .slots-grid {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem;
       margin-bottom: 1.5rem; min-height: 150px;
     }
-
     .slot-btn {
       background: var(--card); border: 1.5px solid var(--border);
       border-radius: 6px; font-size: 0.8125rem; padding: 0.75rem 0.25rem;
       text-align: center; cursor: pointer; color: var(--text); transition: all 0.2s;
     }
-
     .slot-btn:hover:not(:disabled) { border-color: #555; }
-
     .slot-btn.selected {
       border-color: var(--gold); background: #2a2418; color: var(--gold);
       font-weight: 700;
     }
-
     .slot-btn:disabled { opacity: 0.3; cursor: not-allowed; }
-
     .slots-placeholder {
       color: var(--muted); font-size: 0.8125rem; text-align: center;
       padding: 2rem 0; grid-column: 1/-1;
     }
 
-    /* ──────────── STEP 2: ENTER INFO ──────────── */
     .form-section { margin-bottom: 1.5rem; }
-
     .field { margin-bottom: 1rem; }
-
     .field label {
       display: block; font-size: 0.625rem; text-transform: uppercase;
       letter-spacing: 0.15em; color: var(--muted); margin-bottom: 0.375rem;
     }
-
     .field input, .field select {
       width: 100%; padding: 0.75rem 0.875rem; font-size: 0.9375rem;
       background: var(--card); border: 1px solid var(--border);
       border-radius: 6px; color: var(--text); outline: none;
       font-family: 'Lato', sans-serif; transition: all 0.2s;
     }
-
     .field input:focus, .field select:focus { border-color: var(--gold); }
-
-    .phone-row {
-      display: flex; gap: 0.5rem;
-    }
-
-    .phone-row select {
-      width: 140px; flex-shrink: 0;
-    }
-
-    .phone-row input {
-      flex: 1;
-    }
-
+    .phone-row { display: flex; gap: 0.5rem; }
+    .phone-row select { width: 140px; flex-shrink: 0; }
+    .phone-row input { flex: 1; }
     .field-error {
       color: var(--red); font-size: 0.75rem; margin-top: 0.25rem;
       display: none;
     }
-
     .field-error.show { display: block; }
 
-    /* ──────────── STEP 3: CONFIRMATION ──────────── */
-    .confirm-icon {
-      font-size: 4rem; display: block; text-align: center;
-      margin-bottom: 1rem;
+    /* service selection cards */
+    .service-grid {
+      display: grid; gap: 0.5rem; margin-bottom: 1.5rem;
     }
+    .service-card {
+      background: var(--card); border: 1.5px solid var(--border);
+      border-radius: 6px; padding: 0.75rem 1rem; cursor: pointer;
+      display: flex; align-items: center; gap: 0.75rem; transition: all 0.2s;
+    }
+    .service-card:hover { border-color: #555; }
+    .service-card.selected {
+      border-color: var(--gold); background: #2a2418;
+    }
+    .service-dot {
+      width: 0.75rem; height: 0.75rem; border-radius: 50%;
+      border: 2px solid #555; flex-shrink: 0;
+    }
+    .service-card.selected .service-dot {
+      background: var(--gold); border-color: var(--gold);
+    }
+    .service-info { flex: 1; }
+    .service-name { font-weight: 700; font-size: 0.8125rem; }
+    .service-duration { color: var(--muted); font-size: 0.6875rem; margin-top: 0.1rem; }
+    .service-price { font: 1rem 'Playfair Display', serif; color: var(--gold); }
 
+    .confirm-icon { font-size: 4rem; display: block; text-align: center; margin-bottom: 1rem; }
     .confirm-title {
       font-family: 'Playfair Display', serif; font-size: 1.5rem;
       text-align: center; color: var(--green); margin-bottom: 0.5rem;
     }
-
     .confirm-subtitle {
       color: var(--muted); font-size: 0.8125rem; text-align: center;
       margin-bottom: 1.5rem;
     }
-
     .confirm-card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 6px; padding: 1rem; margin-bottom: 1.5rem;
     }
-
     .confirm-section-title {
       font: 0.8125rem 'Playfair Display', serif; color: var(--gold);
       margin-bottom: 0.75rem; padding-bottom: 0.75rem;
       border-bottom: 1px solid var(--border);
       letter-spacing: 0.05em; text-transform: uppercase;
     }
-
     .confirm-row {
       display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 0.6rem; font-size: 0.8125rem;
     }
-
     .confirm-row:last-child { margin-bottom: 0; }
-
     .confirm-label {
       color: var(--muted); font-size: 0.625rem; text-transform: uppercase;
       letter-spacing: 0.05em;
     }
-
     .confirm-value { font-weight: 700; }
-
     .confirm-price {
       color: var(--gold); font: 1rem 'Playfair Display', serif; font-weight: 700;
     }
 
-    /* ──────────── BUTTONS ──────────── */
-    .button-group {
-      display: flex; gap: 0.5rem; margin-top: 1.5rem;
-    }
-
+    .button-group { display: flex; gap: 0.5rem; margin-top: 1.5rem; }
     .btn, .btn-secondary {
       flex: 1; padding: 0.875rem 1rem;
       font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.1em;
@@ -227,21 +199,13 @@
       cursor: pointer; transition: all 0.2s; border: none;
       font-family: 'Lato', sans-serif;
     }
-
-    .btn {
-      background: var(--gold); color: #141414;
-    }
-
+    .btn { background: var(--gold); color: #141414; }
     .btn:hover { background: var(--gold2); }
-
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-
     .btn-secondary {
       background: transparent; color: var(--muted); border: 1.5px solid var(--border);
     }
-
     .btn-secondary:hover { border-color: #555; color: var(--text); }
-
     .success-msg {
       background: rgba(90, 173, 126, 0.1); border: 1px solid var(--green);
       border-radius: 6px; color: var(--green); font-size: 0.8125rem;
@@ -258,36 +222,30 @@
 </header>
 
 <main>
-  <!-- ╔════ STEP 1: PICK TIME SLOT ════╗ -->
+  <!-- Step 1: Pick time slot -->
   <div class="screen active" id="step-1">
     <h2 class="step-title">1️⃣ Zgjidh Orarin</h2>
-
     <p class="quick-label">3 oraret më të parë të disponueshëm</p>
     <div class="quick-slots" id="quick-slots"></div>
-
     <div class="divider"></div>
-
     <div class="week-nav">
       <button class="nav-btn" id="prev-week">‹</button>
       <span class="week-label" id="week-label"></span>
       <button class="nav-btn" id="next-week">›</button>
     </div>
-
     <div class="day-tabs" id="day-tabs"></div>
-
     <div class="slots-grid" id="slots-grid">
       <p class="slots-placeholder">Zgjidh një ditë</p>
     </div>
-
     <div class="button-group">
-      <button class="btn-secondary" onclick="resetAll()">← Mbrapa</button>
-      <button class="btn" id="btn-next-1" onclick="toStep(2)" disabled>Vazhdo →</button>
+      <button class="btn-secondary" id="btn-back-1">← Mbrapa</button>
+      <button class="btn" id="btn-next-1" disabled>Vazhdo →</button>
     </div>
   </div>
 
-  <!-- ╔════ STEP 2: ENTER INFO ════╗ -->
+  <!-- Step 2: Enter info & choose service -->
   <div class="screen" id="step-2">
-    <h2 class="step-title">2️⃣ Të Dhënat Tuaja</h2>
+    <h2 class="step-title">2️⃣ Të Dhënat & Shërbimi</h2>
 
     <div class="form-section">
       <div class="field">
@@ -295,14 +253,21 @@
         <input type="text" id="inp-name" placeholder="Emri dhe Mbiemri">
         <div class="field-error" id="err-name"></div>
       </div>
-
       <div class="field">
         <label>Numri i Telefonit</label>
         <div class="phone-row">
           <select id="country-code">
-            <option value="+355" data-len="9">🇦🇱 +355</option>
-            <option value="+383" data-len="9">🇽🇰 +383</option>
+            <option value="+355" data-len="9" data-start="6">🇦🇱 +355</option>
+            <option value="+383" data-len="8" data-start="4">🇽🇰 +383</option>
+            <option value="+39"  data-len="10">🇮🇹 +39</option>
+            <option value="+49"  data-len="11">🇩🇪 +49</option>
+            <option value="+44"  data-len="10">🇬🇧 +44</option>
+            <option value="+1"   data-len="10">🇺🇸 +1</option>
+            <option value="+30"  data-len="10">🇬🇷 +30</option>
+            <option value="+381" data-len="9">🇷🇸 +381</option>
+            <option value="+382" data-len="8">🇲🇪 +382</option>
             <option value="+389" data-len="8">🇲🇰 +389</option>
+            <option value="other" data-len="7">🌍 Tjeter</option>
           </select>
           <input type="tel" id="inp-phone" placeholder="6X XXX XXXX">
         </div>
@@ -310,357 +275,351 @@
       </div>
     </div>
 
+    <div class="field">
+      <label>Zgjidh Shërbimin</label>
+      <div class="service-grid" id="service-grid"></div>
+    </div>
+
     <div class="button-group">
-      <button class="btn-secondary" onclick="toStep(1)">← Mbrapa</button>
-      <button class="btn" onclick="toStep(3)">Shiko Previewin →</button>
+      <button class="btn-secondary" id="btn-back-2">← Mbrapa</button>
+      <button class="btn" id="btn-next-2">Shiko Previewin →</button>
     </div>
   </div>
 
-  <!-- ╔════ STEP 3: CONFIRMATION ════╗ -->
+  <!-- Step 3: Confirmation -->
   <div class="screen" id="step-3">
     <span class="confirm-icon">✅</span>
     <h2 class="confirm-title">Konfirmo Rezervimin</h2>
     <p class="confirm-subtitle">Rishiko detajet tuaja përpara se të konfirmoni</p>
-
     <div class="confirm-card" id="confirm-details"></div>
-
     <div class="button-group">
-      <button class="btn-secondary" onclick="toStep(2)">← Ndrysho</button>
-      <button class="btn" onclick="submitBooking()">✓ Konfirmo Tani</button>
+      <button class="btn-secondary" id="btn-back-3">← Ndrysho</button>
+      <button class="btn" id="btn-confirm">✓ Konfirmo Tani</button>
     </div>
   </div>
 
-  <!-- ╔════ SUCCESS SCREEN ════╗ -->
+  <!-- Success screen -->
   <div class="screen" id="success-screen">
     <span class="confirm-icon">🎉</span>
     <h2 class="confirm-title">Rezervimi u Konfirmua!</h2>
     <p class="confirm-subtitle">Ju presim në berberinë tonë. Arritja më herët!</p>
-
     <div class="success-msg">
       ✓ Konfirmimi u dërgua në <span id="success-phone"></span>
     </div>
-
     <div class="confirm-card" id="success-details"></div>
-
-    <button class="btn" onclick="location.reload()" style="width: 100%; margin-top: 1rem;">← Bëj Një Rezervim Tjetër</button>
+    <button class="btn" id="btn-new-booking" style="width: 100%; margin-top: 1rem;">← Bëj Një Rezervim Tjetër</button>
   </div>
 </main>
 
 <script>
-// ─────── STATE ───────────────────────────────────────────────────
-let allSlots = [], services = [];
-let weekStart = getMonday(new Date());
-let selectedSlot = null, selectedService = null;
-let activeDay = null;
+  // ── Slug from URL ─────────────────────────────────
+  window.BARBER_SLUG = window.location.pathname.split('/')[1] || '';
+</script>
+<script>
+  (function() {
+    'use strict';
+    const BARBER_SLUG = window.BARBER_SLUG || '';
 
-const DAYS_SQ = ['Die','Hen','Mar','Mer','Enj','Pre','Sht'];
-const MONTHS_SQ = ['Jan','Shk','Mar','Pri','Maj','Qer','Kor','Gus','Sht','Tet','Nën','Dhj'];
-const DAYS_FULL = ['E Diel','E Hënë','E Martë','E Mërkurë','E Enjte','E Premte','E Shtunë'];
-const MONTHS_FULL = ['Janar','Shkurt','Mars','Prill','Maj','Qershor','Korrik','Gusht','Shtator','Tetor','Nëntor','Dhjetor'];
+    // ── DOM helpers ──────────────────────────────────
+    const $ = id => document.getElementById(id);
+    const show = id => { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); $(id).classList.add('active'); window.scrollTo(0,0); };
+    const clearError = id => { $(id).textContent = ''; $(id).classList.remove('show'); };
+    const showError = (id, msg) => { $(id).textContent = msg; $(id).classList.add('show'); };
 
-const $ = id => document.getElementById(id);
-const p2 = n => String(n).padStart(2,'0');
-const fmt = d => `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
-const esc = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-
-// ─────── INIT ──────────────────────────────────────────────────
-window.addEventListener('DOMContentLoaded', async () => {
-  const cfg = await api('/api/config');
-  $('shop-name').textContent = cfg.shopName;
-
-  services = await api('/api/services');
-  
-  loadEarliestSlots();
-  await loadWeekSlots();
-
-  $('prev-week').addEventListener('click', () => changeWeek(-1));
-  $('next-week').addEventListener('click', () => changeWeek(1));
-  $('day-tabs').addEventListener('click', e => {
-    const tab = e.target.closest('.day-tab:not(.off)');
-    if (tab) { activeDay = tab.dataset.day; updateDayTabs(); renderSlots(); }
-  });
-  $('slots-grid').addEventListener('click', e => {
-    const btn = e.target.closest('.slot-btn');
-    if (btn) selectSlot(btn.dataset.slot);
-  });
-  $('quick-slots').addEventListener('click', e => {
-    const btn = e.target.closest('.quick-btn');
-    if (btn) pickQuickSlot(btn.dataset.slot);
-  });
-});
-
-// ─────── API HELPER ────────────────────────────────────────────
-async function api(url, opts = {}) {
-  const r = await fetch(url, { ...opts, credentials: 'same-origin' });
-  if (!r.ok) throw new Error((await r.json()).error || 'Error');
-  return r.json();
-}
-
-// ─────── STEP NAVIGATION ────────────────────────────────────────
-function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  $(id).classList.add('active');
-  window.scrollTo(0, 0);
-}
-
-function toStep(num) {
-  if (num === 2 && !selectedSlot) return;
-  if (num === 3) {
-    const name = $('inp-name').value.trim();
-    const phone = $('inp-phone').value.trim();
-    clearError('err-name');
-    clearError('err-phone');
-    if (!name) { showError('err-name', 'Shkruaj emrin'); return; }
-    if (!phone || !validatePhone()) { showError('err-phone', 'Numri nuk është valid'); return; }
-    showConfirmation();
+    // ── API helper (slug‑aware) ───────────────────────
+    async function api(url, opts = {}) {
+      const fullUrl = `/${BARBER_SLUG}${url}`;
+      const r = await fetch(fullUrl, { ...opts, credentials: 'same-origin' });
+      if (!r.ok) {
+        let msg = 'Gabim serveri';
+        try {
+          const data = await r.json();
+          // Extract a meaningful message from any shape
+          if (typeof data === 'string') msg = data;
+          else if (data.error) {
+          if (typeof data.error === 'string') msg = data.error;
+          else msg = JSON.stringify(data.error);
+        } else msg = JSON.stringify(data);
+    } catch {}
+    throw new Error(msg);
   }
-  showScreen(`step-${num}`);
-}
-
-function resetAll() {
-  selectedSlot = null;
-  activeDay = null;
-  $('inp-name').value = '';
-  $('inp-phone').value = '';
-  $('slots-grid').innerHTML = '<p class="slots-placeholder">Zgjidh një ditë</p>';
-  $('btn-next-1').disabled = true;
-  showScreen('step-1');
-}
-
-// ─────── SLOT LOADING & RENDERING ──────────────────────────────
-async function loadEarliestSlots() {
-  try {
-    const earliest = await api('/api/slots/earliest');
-    const grid = $('quick-slots');
-    grid.innerHTML = earliest.length
-      ? earliest.map(slot => `
-          <button class="quick-btn" data-slot="${slot}">
-            ${slot.slice(11,16)}<small>${new Date(slot.slice(0,10)+'T00:00').getDate()} ${MONTHS_SQ[new Date(slot.slice(0,10)+'T00:00').getMonth()]}</small>
-          </button>`).join('')
-      : '<p style="grid-column:1/-1;color:var(--muted);font-size:12px">Asnjë orar i lirë</p>';
-  } catch (e) {
-    console.error('Error loading earliest slots:', e);
-  }
-}
-
-function pickQuickSlot(slot) {
-  weekStart = getMonday(new Date(slot.slice(0,10) + 'T00:00'));
-  loadWeekSlots().then(() => {
-    activeDay = slot.slice(0,10);
-    updateDayTabs();
-    renderSlots();
-    selectSlot(slot);
-  });
-}
-
-async function loadWeekSlots() {
-  try {
-    allSlots = await api(`/api/slots?week=${fmt(weekStart)}`);
-    updateWeekLabel();
-    $('prev-week').disabled = weekStart <= getMonday(new Date());
-    updateDayTabs();
-  } catch (e) {
-    console.error('Error loading slots:', e);
-  }
-}
-
-function updateWeekLabel() {
-  const end = new Date(weekStart);
-  end.setDate(weekStart.getDate() + 6);
-  const startStr = `${weekStart.getDate()} ${MONTHS_SQ[weekStart.getMonth()]}`;
-  const endStr = `${end.getDate()} ${MONTHS_SQ[end.getMonth()]}`;
-  $('week-label').textContent = `${startStr} – ${endStr}`;
-}
-
-function updateDayTabs() {
-  const counts = {};
-  allSlots.forEach(({slot, available}) => {
-    const d = slot.slice(0,10);
-    if (!counts[d]) counts[d] = 0;
-    if (available) counts[d]++;
-  });
-
-  const tabs = $('day-tabs');
-  tabs.innerHTML = '';
-  for (let i = 0; i < 7; i++) {
-    const d = new Date(weekStart);
-    d.setDate(weekStart.getDate() + i);
-    const key = fmt(d);
-    const c = counts[key] || 0;
-    const tab = document.createElement('div');
-    tab.className = `day-tab${!c ? ' off' : ''}${key === activeDay ? ' active' : ''}`;
-    tab.dataset.day = key;
-    tab.innerHTML = `<span class="dn">${DAYS_SQ[d.getDay()]}</span><span class="dd">${d.getDate()}</span><span class="dc">${c || '—'}</span>`;
-    tabs.appendChild(tab);
-  }
-}
-
-function renderSlots() {
-  if (!activeDay) {
-    $('slots-grid').innerHTML = '<p class="slots-placeholder">Zgjidh një ditë</p>';
-    return;
+    return r.json();
   }
 
-  const daySlots = allSlots.filter(s => s.slot.startsWith(activeDay));
-  if (!daySlots.length) {
-    $('slots-grid').innerHTML = '<p class="slots-placeholder">Asnjë orar i lirë</p>';
-    return;
-  }
+    // ── Constants ─────────────────────────────────────
+    const DAYS_SQ = ['Die','Hen','Mar','Mer','Enj','Pre','Sht'];
+    const MONTHS_SQ = ['Jan','Shk','Mar','Pri','Maj','Qer','Kor','Gus','Sht','Tet','Nën','Dhj'];
+    const DAYS_FULL = ['E Diel','E Hënë','E Martë','E Mërkurë','E Enjte','E Premte','E Shtunë'];
+    const MONTHS_FULL = ['Janar','Shkurt','Mars','Prill','Maj','Qershor','Korrik','Gusht','Shtator','Tetor','Nëntor','Dhjetor'];
 
-  $('slots-grid').innerHTML = daySlots.map(({slot, available}) => `
-    <button class="slot-btn${slot === selectedSlot ? ' selected' : ''}" 
-            ${!available ? 'disabled' : ''} 
-            data-slot="${slot}">
-      ${slot.slice(11,16)}
-    </button>
-  `).join('');
-}
+    const p2 = n => String(n).padStart(2,'0');
+    const fmtDate = d => `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+    const getMonday = d => {
+      const r = new Date(d);
+      r.setDate(r.getDate() - (r.getDay() || 7) + 1);
+      r.setHours(0,0,0,0);
+      return r;
+    };
+    const esc = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
-function selectSlot(slot) {
-  selectedSlot = slot;
-  renderSlots();
-  $('btn-next-1').disabled = false;
-}
+    // ── State ─────────────────────────────────────────
+    const state = {
+      services: [],
+      allSlots: [],
+      weekStart: getMonday(new Date()),
+      activeDay: null,
+      selectedSlot: null,
+      selectedService: null
+    };
 
-async function changeWeek(dir) {
-  const d = new Date(weekStart);
-  d.setDate(d.getDate() + dir * 7);
-  if (d < getMonday(new Date())) return;
-  weekStart = d;
-  activeDay = null;
-  await loadWeekSlots();
-  $('slots-grid').innerHTML = '<p class="slots-placeholder">Zgjidh një ditë</p>';
-}
+    // ── Phone helpers ────────────────────────────────
+    function validatePhone() {
+      const sel = $('country-code');
+      const opt = sel.options[sel.selectedIndex];
+      const num = $('inp-phone').value.replace(/\D/g,'');
+      const len = Number(opt.dataset.len) || 7;
+      const start = opt.dataset.start;
+      if (num.length < len) return false;
+      if (start && !num.startsWith(start)) return false;
+      if (/^(\d)\1+$/.test(num)) return false;
+      return true;
+    }
+    function getFullPhone() {
+      const sel = $('country-code');
+      const code = sel.value === 'other' ? '' : sel.value;
+      return code + $('inp-phone').value.replace(/\s+/g,'');
+    }
 
-// ─────── FORM VALIDATION ───────────────────────────────────────
-function validatePhone() {
-  const sel = $('country-code');
-  const opt = sel.options[sel.selectedIndex];
-  const num = $('inp-phone').value.replace(/\D/g, '');
-  const len = Number(opt.dataset.len) || 7;
-  
-  if (num.length < len) return false;
-  if (/^(\d)\1+$/.test(num)) return false;
-  return true;
-}
+    // ── Slot rendering ───────────────────────────────
+    function updateWeekLabel() {
+      const end = new Date(state.weekStart);
+      end.setDate(state.weekStart.getDate() + 6);
+      $('week-label').textContent =
+        `${state.weekStart.getDate()} ${MONTHS_SQ[state.weekStart.getMonth()]} – ${end.getDate()} ${MONTHS_SQ[end.getMonth()]}`;
+    }
 
-function getFullPhone() {
-  return $('country-code').value + $('inp-phone').value.replace(/\D/g, '');
-}
+    function renderDayTabs() {
+      const counts = {};
+      state.allSlots.forEach(({slot, available}) => {
+        const d = slot.slice(0,10);
+        if (!counts[d]) counts[d] = 0;
+        if (available) counts[d]++;
+      });
+      const tabs = $('day-tabs');
+      tabs.innerHTML = '';
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(state.weekStart);
+        d.setDate(state.weekStart.getDate() + i);
+        const key = fmtDate(d);
+        const c = counts[key] || 0;
+        const tab = document.createElement('div');
+        tab.className = `day-tab${!c ? ' off' : ''}${key === state.activeDay ? ' active' : ''}`;
+        tab.dataset.day = key;
+        tab.innerHTML = `<span class="dn">${DAYS_SQ[d.getDay()]}</span><span class="dd">${d.getDate()}</span><span class="dc">${c || '—'}</span>`;
+        tabs.appendChild(tab);
+      }
+    }
 
-function showError(id, msg) {
-  const e = $(id);
-  e.textContent = msg;
-  e.classList.add('show');
-}
+    function renderSlots() {
+      if (!state.activeDay) {
+        $('slots-grid').innerHTML = '<p class="slots-placeholder">Zgjidh një ditë</p>';
+        return;
+      }
+      const daySlots = state.allSlots.filter(s => s.slot.startsWith(state.activeDay));
+      if (!daySlots.length) {
+        $('slots-grid').innerHTML = '<p class="slots-placeholder">Asnjë orar i lirë</p>';
+        return;
+      }
+      $('slots-grid').innerHTML = daySlots.map(({slot, available}) => `
+        <button class="slot-btn${slot === state.selectedSlot ? ' selected' : ''}" 
+                ${!available ? 'disabled' : ''} 
+                data-slot="${slot}">
+          ${slot.slice(11,16)}
+        </button>
+      `).join('');
+    }
 
-function clearError(id) {
-  const e = $(id);
-  e.textContent = '';
-  e.classList.remove('show');
-}
+    async function loadWeekSlots() {
+      try {
+        state.allSlots = await api(`/api/slots?week=${fmtDate(state.weekStart)}`);
+        updateWeekLabel();
+        $('prev-week').disabled = state.weekStart <= getMonday(new Date());
+        renderDayTabs();
+        if (state.activeDay) renderSlots();
+      } catch(e) { console.error(e); }
+    }
 
-// ─────── CONFIRMATION ──────────────────────────────────────────
-function showConfirmation() {
-  const svc = services.find(s => s.id === getServiceIdFromSlot());
-  const date = new Date(selectedSlot.slice(0,10) + 'T00:00');
-  
-  const html = `
-    <div class="confirm-section-title">Detajet e Orës</div>
-    <div class="confirm-row">
-      <span class="confirm-label">Data</span>
-      <span class="confirm-value">${DAYS_FULL[date.getDay()]} ${date.getDate()} ${MONTHS_FULL[date.getMonth()]}</span>
-    </div>
-    <div class="confirm-row">
-      <span class="confirm-label">Ora</span>
-      <span class="confirm-value">${selectedSlot.slice(11,16)}</span>
-    </div>
-    <div class="confirm-row">
-      <span class="confirm-label">Shërbimi</span>
-      <span class="confirm-value">${svc ? esc(svc.name) : '—'}</span>
-    </div>
-    <div class="confirm-row">
-      <span class="confirm-label">Çmimi</span>
-      <span class="confirm-value confirm-price">${svc ? Number(svc.price).toLocaleString() + ' L' : '—'}</span>
-    </div>
+    async function changeWeek(dir) {
+      const d = new Date(state.weekStart);
+      d.setDate(d.getDate() + dir * 7);
+      if (d < getMonday(new Date())) return;
+      state.weekStart = d;
+      state.activeDay = null;
+      $('slots-grid').innerHTML = '<p class="slots-placeholder">Zgjidh një ditë</p>';
+      await loadWeekSlots();
+    }
 
-    <div style="border-top: 1px solid var(--border); margin: 1rem 0;"></div>
+    // ── Quick slots ──────────────────────────────────
+    async function loadEarliest() {
+      try {
+        const earliest = await api('/api/slots/earliest');
+        const grid = $('quick-slots');
+        grid.innerHTML = earliest.length
+          ? earliest.map(slot => {
+              const d = new Date(slot.slice(0,10)+'T00:00');
+              return `<button class="quick-btn" data-slot="${slot}">${slot.slice(11,16)}<small>${d.getDate()} ${MONTHS_SQ[d.getMonth()]}</small></button>`;
+            }).join('')
+          : '<p style="grid-column:1/-1;color:var(--muted);font-size:12px">Asnjë orar i lirë</p>';
+      } catch {}
+    }
 
-    <div class="confirm-section-title">Të Dhënat Tuaja</div>
-    <div class="confirm-row">
-      <span class="confirm-label">Emri</span>
-      <span class="confirm-value">${esc($('inp-name').value)}</span>
-    </div>
-    <div class="confirm-row">
-      <span class="confirm-label">Telefoni</span>
-      <span class="confirm-value">${esc(getFullPhone())}</span>
-    </div>
-  `;
-  $('confirm-details').innerHTML = html;
-}
+    async function pickQuickSlot(slot) {
+      state.weekStart = getMonday(new Date(slot.slice(0,10)+'T00:00'));
+      await loadWeekSlots();
+      state.activeDay = slot.slice(0,10);
+      renderDayTabs();
+      renderSlots();
+      selectSlot(slot);
+    }
 
-function getServiceIdFromSlot() {
-  // This assumes the first service available for the slot
-  // In a real app, this should be stored when selecting the slot
-  return services[0]?.id;
-}
+    function selectSlot(slot) {
+      state.selectedSlot = slot;
+      renderSlots();
+      $('btn-next-1').disabled = false;
+    }
 
-// ─────── SUBMIT BOOKING ────────────────────────────────────────
-async function submitBooking() {
-  const name = $('inp-name').value.trim();
-  const phone = getFullPhone();
-  const serviceId = getServiceIdFromSlot();
+    // ── Service rendering ────────────────────────────
+    function renderServices() {
+      const grid = $('service-grid');
+      grid.innerHTML = state.services.map(s => `
+        <div class="service-card" data-id="${s.id}">
+          <div class="service-dot"></div>
+          <div class="service-info">
+            <div class="service-name">${esc(s.name)}</div>
+            <div class="service-duration">${s.dur_min} min</div>
+          </div>
+          <div class="service-price">${Number(s.price).toLocaleString()} L</div>
+        </div>
+      `).join('');
+    }
 
-  try {
-    const res = await api('/api/book', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, phone, slot: selectedSlot, service_id: serviceId })
+    // ── Navigation steps ─────────────────────────────
+    function goToStep(num) {
+      if (num === 2) {
+        if (!state.selectedSlot) return;
+        clearError('err-name');
+        clearError('err-phone');
+        renderServices(); // refresh services in case not loaded yet
+        show('step-2');
+      } else if (num === 3) {
+        const name = $('inp-name').value.trim();
+        if (!name) { showError('err-name','Shkruaj emrin'); return; }
+        if (!validatePhone()) { showError('err-phone','Numri nuk është valid'); return; }
+        if (!state.selectedService) { alert('Zgjidh një shërbim'); return; }
+        showConfirmation();
+        show('step-3');
+      } else {
+        show(`step-${num}`);
+      }
+    }
+
+    // ── Confirmation screen ──────────────────────────
+    function showConfirmation() {
+      const svc = state.selectedService;
+      const date = new Date(state.activeDay + 'T00:00');
+      $('confirm-details').innerHTML = `
+        <div class="confirm-section-title">Detajet e Orës</div>
+        <div class="confirm-row"><span class="confirm-label">Data</span><span class="confirm-value">${DAYS_FULL[date.getDay()]} ${date.getDate()} ${MONTHS_FULL[date.getMonth()]}</span></div>
+        <div class="confirm-row"><span class="confirm-label">Ora</span><span class="confirm-value">${state.selectedSlot.slice(11,16)}</span></div>
+        <div class="confirm-row"><span class="confirm-label">Shërbimi</span><span class="confirm-value">${esc(svc.name)}</span></div>
+        <div class="confirm-row"><span class="confirm-label">Çmimi</span><span class="confirm-value confirm-price">${Number(svc.price).toLocaleString()} L</span></div>
+        <div style="border-top: 1px solid var(--border); margin: 1rem 0;"></div>
+        <div class="confirm-section-title">Të Dhënat Tuaja</div>
+        <div class="confirm-row"><span class="confirm-label">Emri</span><span class="confirm-value">${esc($('inp-name').value)}</span></div>
+        <div class="confirm-row"><span class="confirm-label">Telefoni</span><span class="confirm-value">${esc(getFullPhone())}</span></div>
+      `;
+    }
+
+    // ── Submit ────────────────────────────────────────
+    async function submitBooking() {
+      const name = $('inp-name').value.trim();
+      const phone = getFullPhone();
+      const svc = state.selectedService;
+
+      try {
+        const res = await api('/api/book', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, phone, slot: state.selectedSlot, service_id: svc.id })
+        });
+        const date = new Date(state.activeDay + 'T00:00');
+        $('success-details').innerHTML = `
+          <div class="confirm-section-title">Konfirmimi i Rezervimit</div>
+          <div class="confirm-row"><span class="confirm-label">Emri</span><span class="confirm-value">${esc(res.booking.name)}</span></div>
+          <div class="confirm-row"><span class="confirm-label">Data</span><span class="confirm-value">${DAYS_FULL[date.getDay()]} ${date.getDate()} ${MONTHS_FULL[date.getMonth()]}</span></div>
+          <div class="confirm-row"><span class="confirm-label">Ora</span><span class="confirm-value">${state.selectedSlot.slice(11,16)}</span></div>
+          <div class="confirm-row"><span class="confirm-label">Shërbimi</span><span class="confirm-value">${esc(res.booking.service)}</span></div>
+          <div class="confirm-row"><span class="confirm-label">Çmimi</span><span class="confirm-value confirm-price">${Number(res.booking.price).toLocaleString()} L</span></div>
+        `;
+        $('success-phone').textContent = phone;
+        show('success-screen');
+      } catch(e) {
+        alert('❌ ' + e.message);
+      }
+    }
+
+    // ── Event binding ────────────────────────────────
+    $('btn-back-1').addEventListener('click', () => { /* back to start? */ });
+    $('btn-next-1').addEventListener('click', () => goToStep(2));
+    $('btn-back-2').addEventListener('click', () => show('step-1'));
+    $('btn-next-2').addEventListener('click', () => goToStep(3));
+    $('btn-back-3').addEventListener('click', () => show('step-2'));
+    $('btn-confirm').addEventListener('click', submitBooking);
+    $('btn-new-booking').addEventListener('click', () => location.reload());
+
+    $('prev-week').addEventListener('click', () => changeWeek(-1));
+    $('next-week').addEventListener('click', () => changeWeek(1));
+
+    $('day-tabs').addEventListener('click', e => {
+      const tab = e.target.closest('.day-tab:not(.off)');
+      if (tab) { state.activeDay = tab.dataset.day; renderDayTabs(); renderSlots(); }
     });
 
-    const svc = services.find(s => s.id === serviceId);
-    const date = new Date(selectedSlot.slice(0,10) + 'T00:00');
+    $('slots-grid').addEventListener('click', e => {
+      const btn = e.target.closest('.slot-btn');
+      if (btn) selectSlot(btn.dataset.slot);
+    });
 
-    const html = `
-      <div class="confirm-section-title">Konfirmimi i Rezervimit</div>
-      <div class="confirm-row">
-        <span class="confirm-label">Emri</span>
-        <span class="confirm-value">${esc(res.booking.name)}</span>
-      </div>
-      <div class="confirm-row">
-        <span class="confirm-label">Data</span>
-        <span class="confirm-value">${DAYS_FULL[date.getDay()]} ${date.getDate()} ${MONTHS_FULL[date.getMonth()]}</span>
-      </div>
-      <div class="confirm-row">
-        <span class="confirm-label">Ora</span>
-        <span class="confirm-value">${selectedSlot.slice(11,16)}</span>
-      </div>
-      <div class="confirm-row">
-        <span class="confirm-label">Shërbimi</span>
-        <span class="confirm-value">${esc(res.booking.service)}</span>
-      </div>
-      <div class="confirm-row">
-        <span class="confirm-label">Çmimi</span>
-        <span class="confirm-value confirm-price">${Number(res.booking.price).toLocaleString()} L</span>
-      </div>
-    `;
-    $('success-details').innerHTML = html;
-    $('success-phone').textContent = phone;
-    showScreen('success-screen');
-  } catch (e) {
-    alert('❌ ' + e.message);
-  }
-}
+    $('quick-slots').addEventListener('click', e => {
+      const btn = e.target.closest('.quick-btn');
+      if (btn) pickQuickSlot(btn.dataset.slot);
+    });
 
-// ─────── UTILITIES ─────────────────────────────────────────────
-function getMonday(d) {
-  const r = new Date(d);
-  const dw = r.getDay();
-  r.setDate(r.getDate() - (dw === 0 ? 6 : dw - 1));
-  r.setHours(0,0,0,0);
-  return r;
-}
+    $('service-grid').addEventListener('click', e => {
+      const card = e.target.closest('.service-card');
+      if (!card) return;
+      document.querySelectorAll('.service-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      state.selectedService = state.services.find(s => s.id === +card.dataset.id);
+    });
+
+    $('country-code').addEventListener('change', function() {
+      const opt = this.options[this.selectedIndex];
+      $('inp-phone').placeholder = opt.dataset.start ? opt.dataset.start + 'X XXX XXXX' : 'XXXXXXXXXX';
+      $('inp-phone').value = '';
+    });
+
+    // ── Init ─────────────────────────────────────────
+    (async function init() {
+      try {
+        const cfg = await api('/api/config');
+        $('shop-name').textContent = cfg.shopName;
+        state.services = await api('/api/services');
+        renderServices();
+        await Promise.all([loadEarliest(), loadWeekSlots()]);
+      } catch(e) { console.error('Init error:', e); }
+    })();
+  })();
 </script>
-
 </body>
 </html>

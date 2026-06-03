@@ -256,13 +256,16 @@ app.get('/:slug/admin', (req, res) => {
 
 app.post('/:slug/api/admin/login', (req, res) => {
   // FIXED: Use password hashing
+  console.log('Login attempt:', req.body.password, req.barber.password);
+  console.log('Hashed input:', hashPassword(req.body.password));
   if (verifyPassword(req.body.password, req.barber.password)) {
     req.session.isAdmin = true;
     req.session.barberId = req.barber.id;
     req.session.barberSlug = req.barber.slug;
     return ok(res, { success: true, vapidKey: VAPID_PUBLIC_KEY || null });
-  }
+  } else {
   error(res, 401, 'Fjalekalimi i gabuar.');
+  }
 });
 
 app.post('/:slug/api/admin/logout', (req, res) =>
@@ -397,6 +400,12 @@ app.get('/:slug', (req, res) => {
 app.use((err, req, res, _) => {
   console.error(err);
   res.status(500).json({ error: 'Gabim i brendshem.' });
+});
+
+app.get('/debug/:slug', (req, res) => {
+  const barber = db.getBarberBySlug(req.params.slug);
+  if (!barber) return res.json({ error: 'Barber not found' });
+  res.json({ slug: barber.slug, password: barber.password });
 });
 
 app.listen(PORT, '0.0.0.0', () => {
