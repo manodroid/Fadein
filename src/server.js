@@ -258,6 +258,10 @@ app.post('/:slug/api/admin/login', (req, res) => {
   // FIXED: Use password hashing
   console.log('Login attempt:', req.body.password, req.barber.password);
   console.log('Hashed input:', hashPassword(req.body.password));
+
+  console.log('Login attempt – body password:', req.body.password);
+console.log('Barber object:', req.barber);
+console.log('Stored password:', req.barber ? req.barber.password : 'undefined');
   if (verifyPassword(req.body.password, req.barber.password)) {
     req.session.isAdmin = true;
     req.session.barberId = req.barber.id;
